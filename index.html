@@ -1,127 +1,105 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sitio oficial del juego de cartas Terna, Terna, Cuarta.">
-    <title>Terna, Terna, Cuarta | Sitio oficial</title>
-    <link rel="stylesheet" href="estilos.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sitio oficial del juego de cartas Terna, Terna, Cuarta.">
+  <title>Terna, Terna, Cuarta | Sitio oficial</title>
+  <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
+  <header>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="privacidad.html">Privacidad</a>
+      <a href="eliminar-cuenta.html">Eliminar cuenta</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="cartas"><span>♠</span><span>♥</span><span>♣</span><span>♦</span></div>
+      <h1>TERNA, TERNA, CUARTA</h1>
+      <p class="subtitulo">El tradicional juego de cartas colombiano</p>
+      <p>Organiza tus cartas, completa tus combinaciones y demuestra tu habilidad en cada partida.</p>
+      <span class="boton">Próximamente en Google Play</span>
+    </section>
+    <section class="contenido" id="invitacion" hidden>
+      <h2>Invitación a una sala</h2>
+      <p id="detalle-invitacion"></p>
+      <p id="valor-invitacion" style="font-size:1.4rem;font-weight:bold;overflow-wrap:anywhere"></p>
+      <p>Si tienes la aplicación instalada, abre el enlace recibido en tu teléfono. También puedes ingresar el código en la aplicación.</p>
+      <form id="formulario-invitacion">
+        <label for="codigo-invitacion">Código de sala privada</label>
+        <input id="codigo-invitacion" name="code" inputmode="text" autocomplete="off" maxlength="16" required>
+        <button type="submit">Usar código</button>
+      </form>
+      <p id="error-invitacion" role="status" aria-live="polite"></p>
+    </section>
+    <section class="contenido">
+      <h2>Descubre el juego</h2>
+      <div class="caracteristicas">
+        <article><span class="icono">🃏</span><h3>Modo local</h3><p>Practica y juega contra bots.</p></article>
+        <article><span class="icono">🔒</span><h3>Salas privadas</h3><p>Crea una sala e invita a tus amigos.</p></article>
+        <article><span class="icono">🌐</span><h3>Salas públicas</h3><p>Encuentra jugadores y participa en partidas en línea.</p></article>
+        <article><span class="icono">👥</span><h3>Multijugador</h3><p>Disfruta partidas de 2 a 5 jugadores.</p></article>
+      </div>
+    </section>
+    <section class="contenido">
+      <h2>Sobre nosotros</h2>
+      <p>Terna, Terna, Cuarta es un proyecto independiente desarrollado en Colombia, creado para llevar este tradicional juego de cartas a dispositivos móviles.</p>
+    </section>
+    <section class="contenido">
+      <h2>Privacidad y seguridad</h2>
+      <p>Consulta la información sobre el tratamiento de tus datos personales y cómo solicitar la eliminación de tu cuenta.</p>
+      <div class="enlaces"><a href="privacidad.html">Política de privacidad</a><a href="eliminar-cuenta.html">Eliminar cuenta y datos</a></div>
+    </section>
+  </main>
+  <footer>
+    <p>Terna, Terna, Cuarta</p>
+    <p>Desarrollado en Colombia 🇨🇴</p>
+    <p>© 2026. Todos los derechos reservados.</p>
+  </footer>
+  <script>
+    (() => {
+      const section = document.getElementById('invitacion');
+      const detail = document.getElementById('detalle-invitacion');
+      const value = document.getElementById('valor-invitacion');
+      const input = document.getElementById('codigo-invitacion');
+      const error = document.getElementById('error-invitacion');
+      const params = new URLSearchParams(window.location.search);
+      const normalize = (text) => text.replace(/\s+/g, '').toUpperCase();
+      const validCode = (text) => /^(?:[A-HJ-NP-Z2-9]{6}|[A-F0-9]{8}|[A-F0-9]{16})$/.test(text);
+      const roomId = params.get('publicRoomId') || '';
+      const code = normalize(params.get('code') || '');
 
-    <header>
-        <nav>
-            <a href="index.html">Inicio</a>
-            <a href="privacidad.html">Privacidad</a>
-            <a href="eliminar-cuenta.html">Eliminar cuenta</a>
-        </nav>
-    </header>
+      if (validCode(code)) {
+        section.hidden = false;
+        detail.textContent = 'Código de sala privada:';
+        value.textContent = code;
+        input.value = code;
+      } else if (/^[A-Za-z0-9_-]{8,80}$/.test(roomId)) {
+        section.hidden = false;
+        detail.textContent = 'Sala pública compartida:';
+        value.textContent = roomId;
+      } else if (params.has('code') || params.has('publicRoomId')) {
+        section.hidden = false;
+        error.textContent = 'La invitación no es válida. Pide un nuevo enlace o escribe un código válido.';
+      }
 
-    <main>
-
-        <section class="hero">
-
-            <div class="cartas">
-                <span>♠</span>
-                <span>♥</span>
-                <span>♣</span>
-                <span>♦</span>
-            </div>
-
-            <h1>TERNA, TERNA, CUARTA</h1>
-
-            <p class="subtitulo">
-                El tradicional juego de cartas colombiano
-            </p>
-
-            <p>
-                Organiza tus cartas, completa tus combinaciones
-                y demuestra tu habilidad en cada partida.
-            </p>
-
-            <span class="boton">
-                Próximamente en Google Play
-            </span>
-
-        </section>
-
-        <section class="contenido">
-
-            <h2>Descubre el juego</h2>
-
-            <div class="caracteristicas">
-
-                <article>
-                    <span class="icono">🃏</span>
-                    <h3>Modo local</h3>
-                    <p>Practica y juega contra bots.</p>
-                </article>
-
-                <article>
-                    <span class="icono">🔒</span>
-                    <h3>Salas privadas</h3>
-                    <p>Crea una sala e invita a tus amigos.</p>
-                </article>
-
-                <article>
-                    <span class="icono">🌐</span>
-                    <h3>Salas públicas</h3>
-                    <p>Encuentra jugadores y participa en partidas en línea.</p>
-                </article>
-
-                <article>
-                    <span class="icono">👥</span>
-                    <h3>Multijugador</h3>
-                    <p>Disfruta partidas de 2 a 5 jugadores.</p>
-                </article>
-
-            </div>
-
-        </section>
-
-        <section class="contenido">
-
-            <h2>Sobre nosotros</h2>
-
-            <p>
-                Terna, Terna, Cuarta es un proyecto independiente
-                desarrollado en Colombia, creado para llevar
-                este tradicional juego de cartas a dispositivos móviles.
-            </p>
-
-        </section>
-
-        <section class="contenido">
-
-            <h2>Privacidad y seguridad</h2>
-
-            <p>
-                Consulta la información sobre el tratamiento
-                de tus datos personales y cómo solicitar
-                la eliminación de tu cuenta.
-            </p>
-
-            <div class="enlaces">
-                <a href="privacidad.html">
-                    Política de privacidad
-                </a>
-
-                <a href="eliminar-cuenta.html">
-                    Eliminar cuenta y datos
-                </a>
-            </div>
-
-        </section>
-
-    </main>
-
-    <footer>
-
-        <p>Terna, Terna, Cuarta</p>
-        <p>Desarrollado en Colombia 🇨🇴</p>
-        <p>© 2026. Todos los derechos reservados.</p>
-
-    </footer>
-
+      document.getElementById('formulario-invitacion').addEventListener('submit', (event) => {
+        event.preventDefault();
+        const manualCode = normalize(input.value);
+        if (!validCode(manualCode)) {
+          error.textContent = 'Escribe un código de invitación válido.';
+          return;
+        }
+        error.textContent = '';
+        const url = new URL(window.location.href);
+        url.search = '';
+        url.searchParams.set('code', manualCode);
+        window.location.assign(url.href);
+      });
+    })();
+  </script>
 </body>
 </html>
